@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>פינוי בינוי — הדמיית בניין 7 קומות</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="loading">
+    <div class="spinner"></div>
+    <p>טוען הדמייה...</p>
+  </div>
+
+  <canvas id="canvas"></canvas>
+
+  <header class="panel header-panel">
+    <div class="logo">
+      <span class="logo-icon">🏗️</span>
+      <div>
+        <h1>פינוי בינוי — הדמייה תלת־ממדית</h1>
+        <p class="subtitle">בניין 7 קומות · מרפסות סוכה ושמש · עיצוב 2030</p>
+      </div>
+    </div>
+  </header>
+
+  <aside class="panel controls-panel">
+    <h2>שליטה בהדמייה</h2>
+
+    <div class="control-group">
+      <label>מצב תצוגה</label>
+      <div class="btn-group">
+        <button id="btn-before" class="btn">לפני — בניין קיים</button>
+        <button id="btn-after" class="btn active">אחרי — בניין חדש</button>
+        <button id="btn-transition" class="btn">מעבר הדרגתי</button>
+      </div>
+    </div>
+
+    <div class="control-group">
+      <label>סימולציית פינוי</label>
+      <div class="btn-group">
+        <button id="btn-evac-start" class="btn btn-primary">▶ הפעל פינוי</button>
+        <button id="btn-evac-stop" class="btn">⏹ עצור</button>
+      </div>
+      <div class="slider-row">
+        <span>מהירות</span>
+        <input type="range" id="speed-slider" min="0.5" max="3" step="0.1" value="1" />
+      </div>
+    </div>
+
+    <div class="control-group">
+      <label>שכבות</label>
+      <label class="checkbox-row"><input type="checkbox" id="layer-routes" checked /> מסלולי פינוי</label>
+      <label class="checkbox-row"><input type="checkbox" id="layer-sukkah" checked /> מרפסות סוכה</label>
+      <label class="checkbox-row"><input type="checkbox" id="layer-solar" checked /> פאנלים סולאריים</label>
+      <label class="checkbox-row"><input type="checkbox" id="layer-crane" checked /> מנוף בנייה</label>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><span class="stat-val" id="stat-floors">7</span><span class="stat-label">קומות</span></div>
+      <div class="stat"><span class="stat-val" id="stat-units">28</span><span class="stat-label">דירות</span></div>
+      <div class="stat"><span class="stat-val" id="stat-time">—</span><span class="stat-label">זמן פינוי</span></div>
+    </div>
+  </aside>
+
+  <aside class="panel legend-panel">
+    <h3>מקרא</h3>
+    <ul>
+      <li><span class="dot green"></span> מרפסת סוכה (פתוחה לשמיים)</li>
+      <li><span class="dot blue"></span> מרפסת שמש</li>
+      <li><span class="dot orange"></span> מסלול פינוי ראשי</li>
+      <li><span class="dot red"></span> יציאת חירום</li>
+      <li><span class="dot yellow"></span> אזור בנייה פעיל</li>
+    </ul>
+    <div class="note">
+      <strong>מרפסות סוכה:</strong> פריסה מדורגת (זיג-זג) — כל מרפסת חשופה לשמיים ללא כיסוי מלמעלה, בהתאם להלכה.
+    </div>
+  </aside>
+
+  <footer class="panel footer-panel">
+    <span id="phase-label">שלב: בניין חדש — תכנון 2030</span>
+    <span class="hint">גרור לסיבוב · גלגלת לזום · לחיצה ימנית להזזה</span>
+  </footer>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
