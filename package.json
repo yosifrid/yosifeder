@@ -1,0 +1,9 @@
+{
+  "name": "pinui-binui-simulation",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "serve": "npx serve .",
+    "record": "bash scripts/render-video.sh"
+  }
+}
